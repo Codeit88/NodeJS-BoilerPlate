@@ -1,9 +1,13 @@
 const userService = require("../services/UserService");
+const validationService = require("../services/validationService");
+const responseService = require("../services/responseService");
 
 exports.createUser = async (req, res, next) => {
+  const { isValid, errors } = validationService.validateUser(req.body);
+  if (!isValid) return responseService.error(res, errors.join(", "), 422);
   try {
     const user = await userService.createUser(req.body);
-    res.status(201).json(user);
+    return responseService.success(res, user, 201);
   } catch (err) {
     next(err);
   }
@@ -12,7 +16,7 @@ exports.createUser = async (req, res, next) => {
 exports.getUsers = async (req, res, next) => {
   try {
     const users = await userService.getUsers();
-    res.json(users);
+    return responseService.success(res, users);
   } catch (err) {
     next(err);
   }
@@ -21,8 +25,8 @@ exports.getUsers = async (req, res, next) => {
 exports.getUserById = async (req, res, next) => {
   try {
     const user = await userService.getUserById(req.params.id);
-    if (!user) return res.status(404).json({ message: "User not found" });
-    res.json(user);
+    if (!user) return responseService.error(res, "User not found", 404);
+    return responseService.success(res, user);
   } catch (err) {
     next(err);
   }
@@ -31,8 +35,8 @@ exports.getUserById = async (req, res, next) => {
 exports.deleteUser = async (req, res, next) => {
   try {
     const deleted = await userService.deleteUser(req.params.id);
-    if (!deleted) return res.status(404).json({ message: "User not found" });
-    res.json({ message: "User deleted" });
+    if (!deleted) return responseService.error(res, "User not found", 404);
+    return responseService.success(res, { message: "User deleted" });
   } catch (err) {
     next(err);
   }
