@@ -10,6 +10,10 @@ const departmentSchema = new mongoose.Schema({
     type: String,
     required: false,
   },
+  university_id: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "University",
+  },
   createdAt: {
     type: Date,
     default: Date.now,

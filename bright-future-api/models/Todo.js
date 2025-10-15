@@ -25,6 +25,9 @@ const todoSchema = new mongoose.Schema({
     type: Date,
     default: Date.now,
   },
+  deleted_at: {
+    type: Date,
+  },
 });
 
 todoSchema.pre("save", function (next) {

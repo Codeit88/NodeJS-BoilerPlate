@@ -22,6 +22,20 @@ const scheduleSchema = new mongoose.Schema({
     ref: "User",
     required: true,
   },
+  schedule_for_type: { 
+    type: String, 
+    required: true, 
+    enum: ["Class","University"] 
+  },
+  schedule_for_id: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    required: true 
+  },
+  type: { 
+    type: String, 
+    required: true, 
+    enum: ["webinar","session"] 
+  },
 }, { timestamps: true });
 
 const Schedule = mongoose.model("Schedule", scheduleSchema);

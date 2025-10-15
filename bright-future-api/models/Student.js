@@ -26,6 +26,13 @@ const studentSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: "Course",
   }],
+  user_id: { type: mongoose.Schema.Types.ObjectId, ref: "User", unique: true },
+  department_id: { type: mongoose.Schema.Types.ObjectId, ref: "Department" },
+  university_id: { type: mongoose.Schema.Types.ObjectId, ref: "University" },
+  joining_date: { type: Date },
+  enrollment_date: { type: Date },
+  semester: { type: String },
+  phone_number: { type: String },
 });
 
 studentSchema.methods.getFullName = function() {

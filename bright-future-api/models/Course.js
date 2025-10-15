@@ -22,6 +22,26 @@ const courseSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: "Subject",
   }],
+  university_id: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: "University" 
+  },
+  mode: { 
+    type: String 
+  },
+  code: { 
+    type: String 
+  },
+  instructor_id: { 
+    type: mongoose.Schema.Types.ObjectId, 
+    ref: "User" 
+  },
+  online_price: { 
+    type: Number 
+  },
+  in_person_price: { 
+    type: Number 
+  },
   createdAt: {
     type: Date,
     default: Date.now,
