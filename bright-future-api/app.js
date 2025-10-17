@@ -9,6 +9,7 @@ const subjectRoutes = require("./routes/subjectRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const courseRoutes = require("./routes/courseRoutes");
 const entityCountRoutes = require("./routes/entityCountRoutes");
+const mediaRoutes = require("./routes/mediaRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -24,6 +25,7 @@ app.use("/api/subjects", subjectRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/entity-counts", entityCountRoutes);
+app.use("/api/media", mediaRoutes);
 
 app.use((err, req, res, next) => {
   console.error(err.stack);
